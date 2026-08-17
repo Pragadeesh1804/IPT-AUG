@@ -1,19 +1,30 @@
-// @ts-check
-const { firefox,test, expect } = require('@playwright/test');
+import {test, expect} from '@playwright/test'
 
-test('has title', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+test("facebook", async({page}) => {
+  await page.goto(`https://www.facebook.com/`);
 
-  // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Playwright/);
-});
+  const pagetitle = await page.title();
+  console.log(`page title is ${pagetitle}`)
 
-test('get started link', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+  const pageURL = await page.url();
+  console.log(`page url is ${pageURL}`);
 
-  // Click the get started link.
-  await page.getByRole('link', { name: 'Get started' }).click();
+  await expect(page).toHaveTitle(`Facebook`);
+  await expect(page).toHaveURL(`https://www.facebook.com/`)
+})
 
-  // Expects page to have a heading with the name of Installation.
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
-});
+
+
+
+
+test('demo_site',async({page}) => {
+  await page.goto('https://demoqa.com/text-box')
+  await page.locator('#userName').fill('pagadeesh S')
+  await page.locator('#input[type="email"]').fill('pragadeesh18pragi@gmail.com')
+  await page.locator('[placeholder="current Address"]').fill(`4,ramani nagar,kolathur,chennai-600095`)
+  await page.locator('#permanentAddress').fill(`h`)
+  await page.locator('#submit').click()
+  await page.mouse.wheel(0,500);
+  await page.screenshot({path:'./screenshot1.png'})
+  await page.waitForTimeout(50000);
+})
