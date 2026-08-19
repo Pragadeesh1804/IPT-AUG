@@ -8,6 +8,8 @@ test("Min_price", async({page}) =>{
     let net_price = price.map(price =>
     Number(price.match(/Rs\.\s*(\d+)/)[1])
     );
+
+    console.log("pragadeesh")
     console.log(net_price);
     let Min_price = net_price.sort((a, b) => a - b);
     let Minimum_price = ("Minimum Price among all the products is Rs." + " " + Min_price[0]);
