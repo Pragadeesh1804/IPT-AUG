@@ -1,0 +1,7 @@
+Employee Data: {
+  empname: 'Pragadeesh',
+  empid: 93793,
+  contact: { mobile1: '09876540', mobile2: '09876790' },
+  skills: [ 'manual', 'automation', 'mobile', 'api' ]
+}
+Has API Skill: true

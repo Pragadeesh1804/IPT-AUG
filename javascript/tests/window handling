@@ -1,0 +1,6 @@
+import { test } from '@playwright/test';
+
+test('window handling', async ({ page }) => {
+    const page = await context.newPage();
+    await page.goto('https://www.flipkart.com/');
+    await page.locator()

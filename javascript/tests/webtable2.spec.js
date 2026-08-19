@@ -1,0 +1,47 @@
+import { test, expect } from '@playwright/test';
+
+  test('Web Table Operations', async ({ page }) => {
+
+    await page.goto('https://demoqa.com/webtables');
+
+    const firstName = 'pragadeesh';
+    const lastName = 's';
+    const email = `pragadeesh18pragi@gmail.com`;
+
+    await page.locator('#addNewRecordButton').click();
+
+    const modal = page.locator('.modal-content');
+
+    await modal.locator('#firstName').fill(firstName);
+    await modal.locator('#lastName').fill(lastName);
+    await modal.locator('#userEmail').fill(email);
+    await modal.locator('#age').fill('25');
+    await modal.locator('#salary').fill('150000');
+    await modal.locator('#department').fill('SDET');
+
+    await modal.locator('#submit').click();
+
+    const sRow = page.locator('table tbody tr').filter({ hasText: firstName });
+
+    await expect(sRow).toHaveCount(1);
+    await expect(sRow).toContainText(lastName);
+
+    const vegaRow = page.locator('table tbody tr') .filter({ hasText: 'Vega' });
+
+    await expect(vegaRow).toHaveCount(1);
+    await vegaRow.locator('[title="Edit"]').click();
+    await modal.locator('#age').fill('45');
+    await modal.locator('#submit').click();
+    await expect(vegaRow).toContainText('45');
+
+    const cantrellRow = page.locator('table tbody tr').filter({ hasText: 'Cantrell' });
+
+    await expect(cantrellRow).toHaveCount(1);
+    await cantrellRow.locator('[title="Delete"]').click();
+    await expect(cantrellRow).toHaveCount(0);
+
+    console.log('All web table operations completed successfully');
+});
+ 
+
+     

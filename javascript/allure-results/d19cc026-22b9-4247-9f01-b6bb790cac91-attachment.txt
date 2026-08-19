@@ -1,0 +1,4 @@
+Product count: 50
+Minimum Price: 169
+Name  : Boys Printed T-shirt
+Price : Rs.169
